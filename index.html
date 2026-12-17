@@ -188,7 +188,6 @@
                         <a href="cv.pdf" download class="pill">Tải CV (PDF)</a>
                     </div>
                 </div>
-                <p>nháp</p>
             </aside>
         </section>
 
@@ -436,6 +435,61 @@
             </div>
         </section>
     </main>
+
+    <div id="project-modal" class="modal" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <div>
+                    <span id="modal-category" class="modal-category">WEBSITE</span>
+                    <h2 id="modal-title">Tên dự án</h2>
+                </div>
+                <button id="modal-close" class="pill modal-close-btn" aria-label="Đóng hộp thoại">Đóng ✕</button>
+            </div>
+
+            <p id="modal-origin" class="modal-origin"></p>
+
+            <div class="modal-section">
+                <h4>BÀI TOÁN CẦN GIẢI QUYẾT</h4>
+                <p id="modal-problem"></p>
+            </div>
+
+            <div class="modal-section">
+                <h4>CÁC CHỨC NĂNG CHÍNH</h4>
+                <ul id="modal-features"></ul>
+            </div>
+
+            <div class="modal-section">
+                <h4>ĐÓNG GÓP CÁ NHÂN</h4>
+                <ul id="modal-contributions"></ul>
+            </div>
+
+            <div class="modal-section">
+                <h4>KHÓ KHĂN VÀ CÁCH XỬ LÝ</h4>
+                <ul id="modal-challenges"></ul>
+            </div>
+
+            <div class="modal-section">
+                <h4>KẾT QUẢ HOẶC BÀI HỌC RÚT RA</h4>
+                <p id="modal-result"></p>
+            </div>
+
+            <div class="modal-section">
+                <h4>CÔNG NGHỆ SỬ DỤNG</h4>
+                <div id="modal-tech" class="tech-tags"></div>
+            </div>
+
+            <div class="modal-section">
+                <h4>LIÊN KẾT</h4>
+                <div class="modal-links">
+                    <a id="modal-source" href="#" target="_blank" rel="noopener" class="pill">Mã nguồn ↗</a>
+                    <a id="modal-demo" href="#" target="_blank" rel="noopener" class="pill">Demo ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 
 </html>

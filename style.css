@@ -423,18 +423,33 @@ nav.tag-list .primary {
     gap: 50px;
 }
 
+/* Khai báo để CSS hiểu --percent là số và chạy mượt */
+@property --percent {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
 .div-circle {
     width: 100px;
     height: 100px;
-    border-radius: 50%;    
+    border-radius: 50%;
     background: conic-gradient(#e0522b calc(var(--percent) * 3.6deg), #dcdcdc 0deg);
-
-    
     display: flex;
     align-items: center;
     justify-content: center;
     align-self: center;
-    animation: circle-skill  1s ease ;
+    transition: --percent 1.2s ease-out;
+}
+
+/* Khi chưa thêm class .animate -> vòng tròn ở mức 0% */
+.div-circle:not(.animate) {
+    --percent: 0 !important;
+}
+
+/* Thanh kỹ năng bổ trợ: khi chưa có .animate -> rộng 0% */
+.soft-bar:not(.animate) .soft-fill {
+    width: 0% !important;
 }
 
 
@@ -464,9 +479,7 @@ nav.tag-list .primary {
   color: #555555;
 }
 
-@keyframes circle-skill{
-   
-}
+
 
 .soft-skill-list {
     display: flex;
@@ -528,14 +541,12 @@ nav.tag-list .primary {
     color: var(--muted, #555);
 }
 
-/* .soft-bar:not(.animate) .soft-fill {
-    width: 0% !important;
-} */
+
 
 
 
 /* PROJECT SECTION */
-/* ===== PHẦN DỰ ÁN (PHẲNG, DÍNH SÁT, ĐAN XEN) ===== */
+
 .projects-section {
     margin: 8rem 0;
 }
@@ -575,7 +586,7 @@ nav.tag-list .primary {
     color: var(--bg, #fff);
 }
 
-/* Các thẻ dính sát nhau hoàn toàn */
+
 .projects-list {
     display: flex;
     flex-direction: column;
@@ -635,11 +646,7 @@ nav.tag-list .primary {
     display: block;
     transition: transform 0.45s ease;
 }
-.project-media {
-    position: relative;
-    min-height: 38rem;
-    overflow: hidden;
-}
+
 
 .project-media::after {
     content: "";
@@ -747,3 +754,137 @@ nav.tag-list .primary {
     color: #fff;
 }
 
+/* ===== MODAL CHI TIẾT DỰ ÁN ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 72rem;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    padding: 3.6rem 4rem;
+    border-radius: 1.6rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.6rem;
+}
+
+.modal-category {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #e0522b;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+.modal-header h2 {
+    font-size: 3rem;
+    line-height: 1.2;
+    color: #111;
+}
+
+.modal-close-btn {
+    background: transparent;
+    color: #111;
+    border: 1px solid #111;
+    padding: 0.8rem 1.8rem;
+    font-size: 1.4rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Hộp xám ghi nguồn gốc */
+.modal-origin {
+    background-color: #ededed;
+    color: #444;
+    padding: 1.6rem 2rem;
+    border-radius: 1rem;
+    font-size: 1.45rem;
+    line-height: 1.6;
+}
+
+/* Các mục nội dung */
+.modal-section h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.modal-section p {
+    font-size: 1.55rem;
+    line-height: 1.6;
+    color: #222;
+}
+
+.modal-section ul {
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.modal-section li {
+    list-style: disc; /* Ghi đè lại list-style: none ở đầu file CSS của bạn */
+    font-family: 'Inter', sans-serif;
+    font-size: 1.55rem;
+    line-height: 1.55;
+    color: #222;
+}
+
+.modal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.modal-links .pill {
+    font-size: 1.45rem;
+    padding: 0.9rem 2rem;
+    border-color: #111;
+    color: #111;
+}
+
+@media (max-width: 600px) {
+    .modal-content {
+        padding: 2.4rem 2rem;
+    }
+    .modal-header h2 {
+        font-size: 2.2rem;
+    }
+}
