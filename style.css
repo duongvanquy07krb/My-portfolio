@@ -39,6 +39,13 @@ h2,
 h3 {
     font-family: 'Poppins VN', sans-serif;
     font-weight: 800;
+    line-height: 1.2;
+}
+
+h1 {
+    line-height: 1;
+    font-size: 3.2rem;
+    padding: 20px;
 }
 
 p,
@@ -55,9 +62,8 @@ li {
 
 a {
     text-decoration: none;
-    font-size: 1.8rem;
     padding: 1rem;
-    border-radius: 20rem;
+    
 
 }
 
@@ -67,8 +73,8 @@ a:visited {
 }
 
 a:hover {
-    color: #fff;
-    background-color: #000000;
+    color: #6d6c6c;
+    background-color: transparent;
 }
 
 #navbar {
@@ -89,12 +95,15 @@ a:hover {
     flex-wrap: wrap;
 
 }
+#navbar h1{
+    font-size: 1.8rem;;
+}
 
 
-.theme-toggle{
-     position: absolute;
-     z-index: 1;
-     right: 20px;
+.theme-toggle {
+    position: absolute;
+    z-index: 1;
+    right: 20px;
 }
 
 
@@ -112,7 +121,7 @@ a:hover {
     display: flex;
     justify-content: flex-end;
     position: relative;
-    
+
 }
 
 .hero .avata {
@@ -134,7 +143,7 @@ a:hover {
     font-size: 11rem;
     line-height: 1.2;
     font-weight: 800;
-    letter-spacing: 1.1;
+    letter-spacing: -0.02em;;
 }
 
 .line-bottom {
@@ -182,10 +191,6 @@ a:hover {
 
 }
 
-.tag-list a {
-    flex-grow: 0;
-    text-decoration: none;
-}
 
 nav.tag-list .primary {
     background-color: #000;
@@ -205,20 +210,21 @@ nav.tag-list .primary {
     border-radius: 10rem;
 }
 
+.pill:hover{
+    background-color: #000;
+    color: #fff;
+}
+
 .about {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
     margin: 50px 0;
 }
 
-.about h1 {
-    line-height: 1;
-    font-size: 3.2rem;
-    padding: 20px;
-}
+ 
 
 .left-about {
-    
+
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -229,41 +235,60 @@ nav.tag-list .primary {
     padding: 30px;
 }
 
-.gallery-about{
+.gallery-about {
     width: 95%;
     height: 415px;
     display: grid;
     gap: 10px;
     grid-template-columns: 1fr 1.6fr 0.8fr;
     grid-template-rows: 3fr 1fr 1fr 2fr;
-    grid-template-areas: 
-                       'h1 h2 h3' 
-                       'h1 h2 h6'
-                       'h4 h2 h6'
-                       'h4 h5 h6';                        ;
+    grid-template-areas:
+        'h1 h2 h3'
+        'h1 h2 h6'
+        'h4 h2 h6'
+        'h4 h5 h6';
+    ;
 }
+
 .gallery-about img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 7px;
     display: block;
-    
+
 }
 
-.gallery-about img:nth-child(1) { grid-area: h1; }
-.gallery-about img:nth-child(2) { grid-area: h2; }
-.gallery-about img:nth-child(3) { grid-area: h3; }
-.gallery-about img:nth-child(4) { grid-area: h4; }
-.gallery-about img:nth-child(5) { grid-area: h5; }
-.gallery-about img:nth-child(6) { grid-area: h6; }
+.gallery-about img:nth-child(1) {
+    grid-area: h1;
+}
+
+.gallery-about img:nth-child(2) {
+    grid-area: h2;
+}
+
+.gallery-about img:nth-child(3) {
+    grid-area: h3;
+}
+
+.gallery-about img:nth-child(4) {
+    grid-area: h4;
+}
+
+.gallery-about img:nth-child(5) {
+    grid-area: h5;
+}
+
+.gallery-about img:nth-child(6) {
+    grid-area: h6;
+}
 
 
 .right-about {
     background: linear-gradient(90deg, #faebd7, #faebd700);
     display: flex;
     flex-direction: column;
-   
+
     padding: 20px;
 }
 
@@ -333,21 +358,21 @@ nav.tag-list .primary {
     padding-left: 18px;
     opacity: 0.8;
 }
-    
-.about-card:hover > ul > li {
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 24px;
+
+.about-card:hover>ul>li {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
 }
 
-.about-card:hover > ul > li > div > strong {
-  margin-left: 0;
+.about-card:hover>ul>li>div>strong {
+    margin-left: 0;
 }
 
-.about-card:hover > ul > li > div > div {
-  max-height: 200px;
-  opacity: 1;
-  margin-top: 8px;
+.about-card:hover>ul>li>div>div {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 8px;
 }
 
 .cv-banner {
@@ -360,9 +385,365 @@ nav.tag-list .primary {
 }
 
 
-.cv-banner > div:last-child {
+.cv-banner>div:last-child {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.skill {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 50px;
+}
+.skill h3{
+    font-size: 1.6rem;
+}
+
+.nav-skill {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    text-transform: uppercase;
+}
+
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    
+    
+}
+
+.grid-skill{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+}
+
+.div-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;    
+    background: conic-gradient(#e0522b calc(var(--percent) * 3.6deg), #dcdcdc 0deg);
+
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    animation: circle-skill  1s ease ;
+}
+
+
+.inner-mask {
+    width: 86px;
+
+    height: 86px;
+    border-radius: 50%;
+    background-color: #f8f8f8;
+    
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.number {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 34px;
+    font-weight: 300;
+    color: #1a1a1a;
+}
+
+
+.number small {
+  font-size: 16px;
+  color: #555555;
+}
+
+@keyframes circle-skill{
+   
+}
+
+.soft-skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2rem; 
+    margin-top: 2.8rem;
+}
+
+.soft-skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.soft-skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.soft-skill-header h3 {
+    font-size: 2rem;
+    font-weight: 400; 
+    color: var(--text, #333);
+}
+
+.soft-level {
+    font-size: 1.6rem;
+    color: var(--text, #333);
+}
+.soft-bar {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background-color: #dcdcdc;
+    display: flex;
+    align-items: center;
+}
+.soft-fill {
+    position: relative;
+    height: 2px; 
+    width: var(--level, 0%);
+    background-color: var(--text, #000);
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.soft-fill::after {
+    content: "";
+    position: absolute;
+    right: -4px; 
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 6px;
+    background-color: var(--text, #000);
+}
+
+.soft-desc {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: var(--muted, #555);
+}
+
+/* .soft-bar:not(.animate) .soft-fill {
+    width: 0% !important;
+} */
+
+
+
+/* PROJECT SECTION */
+/* ===== PHẦN DỰ ÁN (PHẲNG, DÍNH SÁT, ĐAN XEN) ===== */
+.projects-section {
+    margin: 8rem 0;
+}
+
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.project-count {
+    font-size: 1.5rem;
+    color: var(--muted, #555);
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    background: transparent;
+    color: var(--text, #000);
+    border: 1px solid var(--border, #000);
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: all 0.25s ease;
+}
+
+.filter-btn.active {
+    background: var(--text, #000);
+    color: var(--bg, #fff);
+}
+
+/* Các thẻ dính sát nhau hoàn toàn */
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Thẻ dự án: không bo góc, không viền */
+.project-card {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    border-radius: 0;
+    border: none;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Phóng to & nổi lên trên khi hover */
+.project-card:hover {
+    transform: scale(1.025);
+    z-index: 2;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+}
+
+/* Đan xen đối ngược: dự án chẵn (02) đẩy ảnh sang phải */
+.project-card:nth-child(even) .project-media {
+    order: 2;
+}
+.project-card:nth-child(even) .project-info {
+    order: 1;
+}
+
+/* Màu nền thẻ gần với màu ảnh minh họa từng dự án */
+.project-card.theme-flowai {
+    --card-bg: #f9efec;
+    background-color: var(--card-bg);
+}
+.project-card.theme-forma {
+    --card-bg: #eef1ea;
+    background-color: var(--card-bg);
+}
+.project-card.theme-css {
+    --card-bg: #eeedf5;
+    background-color: var(--card-bg);
+}
+/* Cột ảnh */
+.project-media {
+    position: relative;
+    min-height: 38rem;
+    overflow: hidden;
+}
+
+.project-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+}
+.project-media {
+    position: relative;
+    min-height: 38rem;
+    overflow: hidden;
+}
+
+.project-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* Mặc định (thẻ lẻ: ảnh trái, chữ phải) -> mờ từ trong suốt sang màu nền về phía phải */
+    background: linear-gradient(to right, transparent 45%, var(--card-bg) 100%);
+    pointer-events: none; /* Để không cản trở click/hover vào ảnh */
+}
+
+/* Đảo chiều gradient cho thẻ chẵn (ảnh phải, chữ trái) -> mờ về phía trái */
+.project-card:nth-child(even) .project-media::after {
+    background: linear-gradient(to left, transparent 45%, var(--card-bg) 100%);
+}
+
+/* Đảo lại tỉ lệ cột cho thẻ chẵn để ảnh bên phải vẫn rộng hơn chữ bên trái */
+.project-card:nth-child(even) {
+    grid-template-columns: 1fr 1.5fr;
+}
+
+/* Ảnh cũng zoom nhẹ thêm khi hover vào thẻ */
+.project-card:hover .project-media img {
+    transform: scale(1.04);
+}
+
+/* Cột chữ */
+.project-info {
+    padding: 4rem 4.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.4rem;
+    color: #1a1a1a;
+}
+
+.project-num {
+    font-size: 4.8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #666;
+}
+
+.project-category {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #e0522b;
+    text-transform: uppercase;
+}
+
+.project-info h3 {
+    font-size: 2.4rem;
+    color: #111;
+}
+
+.project-desc {
+    font-size: 1.55rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* Nhãn công nghệ */
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 0.4rem 0;
+}
+
+.tech-tags span {
+    font-size: 1.3rem;
+    padding: 0.5rem 1.4rem;
+    border-radius: 99px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    color: #111;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.project-role {
+    font-size: 1.5rem;
+    color: #222;
+}
+
+/* Nhóm 3 nút hành động */
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.project-actions .pill {
+    font-size: 1.45rem;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-color: #111;
+    color: #111;
+}
+
+.project-actions .pill.primary {
+    background-color: #000;
+    color: #fff;
 }
 
