@@ -45,8 +45,8 @@ const projectDetails = {
     1: {
         category: "WEBSITE",
         title: "Landing page FlowAI",
-        origin: "Nguồn gốc và mức hoàn thiện: Bài tập thực hành môn Thiết kế web; thương hiệu FlowAI là giả định. Mức hoàn thiện: xong giao diện các phần chính và responsive.",
-        problem: "Cần một trang giới thiệu rõ ràng để người dùng hiểu nhanh tính năng của ứng dụng quản lý công việc bằng AI.",
+        origin: "Nguồn gốc: Bài tập thực hành môn Thiết kế web (tệp bai1.css); thương hiệu FlowAI là giả định.",
+        status: "Mức độ hoàn thiện: Đã xong giao diện tĩnh các phần chính, chưa tích hợp JavaScript.",        problem: "Cần một trang giới thiệu rõ ràng để người dùng hiểu nhanh tính năng của ứng dụng quản lý công việc bằng AI.",
         features: [
             "Thanh điều hướng gọn gàng dẫn tới từng khu vực",
             "Khu hero hai cột kết hợp hình minh họa nổi bật",
@@ -63,14 +63,14 @@ const projectDetails = {
         ],
         result: "Nắm vững cách kết hợp Flexbox và Grid cho một landing page hoàn chỉnh.",
         tech: ["HTML", "CSS", "Flexbox", "Grid"],
-        source: "https://github.com/",
-        demo: "https://github.com/"
+        source: "https://github.com/duongvanquy07krb/myWebProject/tree/main/FlowAI",
+        demo: "https://duongvanquy07krb.github.io/myWebProject/FlowAI/"
     },
     2: {
         category: "WEBSITE",
         title: "Trang sản phẩm forma®",
-        origin: "Nguồn gốc và mức hoàn thiện: Bài tập môn Thiết kế web; thương hiệu forma® là giả định. Mức hoàn thiện: xong trang giới thiệu và lưới sản phẩm, giỏ hàng chỉ đếm số lượng, chưa thanh toán.",
-        problem: "Cần một trang cửa hàng gọn, dễ nhìn, giúp người xem lướt và so sánh sản phẩm nhanh.",
+        origin: "Nguồn gốc: Bài tập thực hành môn Thiết kế web (tệp bai4.css); thương hiệu forma® là giả định.",
+        status: "Mức độ hoàn thiện: Đã xong giao diện trưng bày danh sách sản phẩm tĩnh, chưa có chức năng giỏ hàng hay thanh toán bằng JavaScript.",        problem: "Cần một trang cửa hàng gọn, dễ nhìn, giúp người xem lướt và so sánh sản phẩm nhanh.",
         features: [
             "Thanh điều hướng có nút Giỏ hàng hiển thị số lượng",
             "Tiêu đề hai dòng và khối chú thích bên phải",
@@ -87,14 +87,14 @@ const projectDetails = {
         ],
         result: "Màu sắc và khoảng cách nhất quán giúp trang trông chuyên nghiệp hơn nhiều.",
         tech: ["HTML", "CSS Grid", "JavaScript"],
-        source: "https://github.com/",
-        demo: "https://github.com/"
+        source: "https://github.com/duongvanquy07krb/myWebProject/tree/main/Forma",
+        demo: "https://duongvanquy07krb.github.io/myWebProject/Forma/"
     },
     3: {
         category: "THIẾT KẾ GIAO DIỆN",
         title: "Trang thử hiệu ứng CSS transform và animation",
-        origin: "Nguồn gốc và mức hoàn thiện: Bài tập tự học CSS3. Mức hoàn thiện: xong toàn bộ các ô minh họa transform và animation.",
-        problem: "Cần một trang trực quan để thử nghiệm và ghi nhớ cách hoạt động của các thuộc tính chuyển động trong CSS.",
+        origin: "Nguồn gốc: Bài tập tự học CSS3 (thuần HTML và CSS, không dùng ảnh hay JavaScript).",
+        status: "Mức độ hoàn thiện: Xong toàn bộ các ô minh họa hiệu ứng transform và animation.",        problem: "Cần một trang trực quan để thử nghiệm và ghi nhớ cách hoạt động của các thuộc tính chuyển động trong CSS.",
         features: [
             "Nhóm ô minh họa transform: scale, rotate, translate, skew, 3D flip",
             "Nhóm ô minh họa animation: bounce, pulse, spin, slide, đổi màu",
@@ -109,8 +109,8 @@ const projectDetails = {
         ],
         result: "Hiểu rõ hơn về GPU acceleration và cách tạo chuyển động mượt mà bằng CSS thuần.",
         tech: ["HTML", "CSS transform", "CSS animation"],
-        source: "https://github.com/",
-        demo: "https://github.com/"
+        source: "https://github.com/duongvanquy07krb/myWebProject/tree/main/Animation",
+        demo: "https://duongvanquy07krb.github.io/myWebProject/Animation/"
     }
 };
 
@@ -131,6 +131,7 @@ function initProjectModal() {
         document.getElementById("modal-category").textContent = data.category;
         document.getElementById("modal-title").textContent = data.title;
         document.getElementById("modal-origin").textContent = data.origin;
+        document.getElementById("modal-status").textContent = data.status;
         document.getElementById("modal-problem").textContent = data.problem;
         document.getElementById("modal-result").textContent = data.result;
 

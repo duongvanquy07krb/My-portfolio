@@ -833,7 +833,11 @@ nav.tag-list .primary {
     border-radius: 1rem;
     font-size: 1.45rem;
     line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem; /* Khoảng cách giữa 2 dòng */
 }
+
 
 /* Các mục nội dung */
 .modal-section h4 {
