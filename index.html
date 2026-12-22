@@ -7,35 +7,42 @@
     <meta name="description"
         content="Portfolio cá nhân của Dương Văn Quy - Sinh viên CNTT định hướng Front-end Developer.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <title>My Portfolio</title>
 </head>
 
-<body>
+<body id="top">
     <header>
-        <div id="navbar">
-            <h1>My Portfolio</h1>
-            <nav class="menu">
-                <ul>
-                    <li><a href="#about">Về tôi</a></li>
-                    <li><a href="#projects">Dự án</a></li>
-                    <li><a href="#skill">Kỹ năng</a></li>
-                    <li><a href="#contact">Liên hệ</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <div id="navbar">
+        <h1>My Portfolio</h1>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Mở menu điều hướng"
+            aria-expanded="false" aria-controls="main-menu">
+            <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+        <nav id="main-menu" class="menu">
+            <ul>
+                <li><a href="#top">Trang chủ</a></li>
+                <li><a href="#about">Về tôi</a></li>
+                <li><a href="#skill">Kỹ năng</a></li>
+                <li><a href="#projects">Dự án</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
     <main>
         <section class="hero">
 
             <div class="top-bar">
-                <button class="theme-toggle pill">◐Sáng/Tối</button>
+                <button class="theme-toggle pill" type="button">
+                    <i data-lucide="sun-moon" aria-hidden="true"></i> Sáng/Tối
+                </button>
             </div>
 
             <div class="hero-heading">
                 <div class="avata"></div>
                 <div class="title-group">
-                    <span class="line-top">Duong -</span>
+                    <span class="line-top">Duong </span>
                     <div class="line-bottom">
                         <h1>Van Quy.</h1>
                         <span class="pill label">Front-end Developer</span>
@@ -112,7 +119,7 @@
 
                                     <ul>
                                         <li>Tốt nghiệp loại Giỏi</li>
-                                        <li></li>
+                                        
                                     </ul>
                                 </div>
                             </div>
@@ -154,7 +161,7 @@
                                 <strong>Dự án cá nhân</strong>
                                 <div>
                                     <ul>
-                                        <li>Hoàn thành ít nhất 6 dự án cá nhân web font-end </li>
+                                        <li>Hoàn thành ít nhất 6 dự án cá nhân web front-end </li>
                                         <li>Thành thạo html, css, JavaScript</li>
                                     </ul>
                                 </div>
@@ -168,7 +175,7 @@
                                 <div>
                                     <ul>
                                         <li>Hoàn thành chương trình thực tập Front-end tại doanh nghiệp và
-                                             đạt chứng chỉ chuyên môn về phát triển Web. </li>
+                                            đạt chứng chỉ chuyên môn về phát triển Web. </li>
                                     </ul>
                                 </div>
                             </div>
@@ -177,7 +184,7 @@
                 </article>
                 <div class="cv-banner">
                     <div>
-                        <span></span>
+                        
                         <div>
                             <h2>CV của mình</h2>
                             <p>PDF · 1 trang · mở xem hoặc tải xuống</p>
@@ -185,7 +192,7 @@
                     </div>
 
                     <div>
-                        <a href="cv.pdf" target="_blank" class="pill">Xem CV (PDF)</a>
+                        <a href="cv.pdf" target="_blank" rel="noopener" class="pill">Xem CV (PDF)</a>
                         <a href="cv.pdf" download class="pill">Tải CV (PDF)</a>
                     </div>
                 </div>
@@ -341,7 +348,7 @@
                 <span id="project-count" class="project-count">Hiển thị 3 / 3 dự án</span>
             </div>
 
-            <div class="filter-bar" role="tablist" aria-label="Lọc dự án theo nhóm">
+            <div class="filter-bar" role="group" aria-label="Lọc dự án theo nhóm">
                 <button class="pill filter-btn active" data-filter="all">Tất cả (3)</button>
                 <button class="pill filter-btn" data-filter="website">Website (2)</button>
                 <button class="pill filter-btn" data-filter="ui">Thiết kế giao diện (1)</button>
@@ -372,13 +379,16 @@
                         </p>
 
                         <div class="project-actions">
-                            <button class="pill primary btn-detail" data-id="1">Xem chi tiết</button>
+                            <button class="pill primary" type="button" class="btn-detail" data-id="1">Xem chi tiết</button>
                             <a href="https://github.com/duongvanquy07krb/myWebProject/tree/main/FlowAI" target="_blank"
-                                rel="noopener" class="pill">Mã nguồn ↗</a>
+                                rel="noopener" class="pill">Mã nguồn <i data-lucide="arrow-up-right"
+                                    aria-hidden="true"></i></a>
                             <a href="https://duongvanquy07krb.github.io/myWebProject/FlowAI/" target="_blank"
-                                rel="noopener" class="pill">Demo ↗</a>
+                                rel="noopener" class="pill">Demo <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
+
                 </article>
 
                 <!-- DỰ ÁN 02: Tông xanh xám/be nhạt (Tự đảo chữ sang trái, ảnh sang phải) -->
@@ -403,9 +413,11 @@
                         <div class="project-actions">
                             <button class="pill primary btn-detail" data-id="2">Xem chi tiết</button>
                             <a href="https://github.com/duongvanquy07krb/myWebProject/tree/main/Forma" target="_blank"
-                                rel="noopener" class="pill">Mã nguồn ↗</a>
+                                rel="noopener" class="pill">Mã nguồn <i data-lucide="arrow-up-right"
+                                    aria-hidden="true"></i></a>
                             <a href="https://duongvanquy07krb.github.io/myWebProject/Forma/" target="_blank"
-                                rel="noopener" class="pill">Demo ↗</a>
+                                rel="noopener" class="pill">Demo <i data-lucide="arrow-up-right"
+                                    aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </article>
@@ -433,16 +445,234 @@
                         <div class="project-actions">
                             <button class="pill primary btn-detail" data-id="3">Xem chi tiết</button>
                             <a href="https://github.com/duongvanquy07krb/myWebProject/tree/main/Animation"
-                                target="_blank" rel="noopener" class="pill">Mã nguồn ↗</a>
+                                target="_blank" rel="noopener" class="pill">Mã nguồn <i data-lucide="arrow-up-right"
+                                    aria-hidden="true"></i></a>
                             <a href="https://duongvanquy07krb.github.io/myWebProject/Animation/" target="_blank"
-                                rel="noopener" class="pill">Demo ↗</a>
+                                rel="noopener" class="pill">Demo <i data-lucide="arrow-up-right"
+                                    aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </article>
             </div>
         </section>
+
+
+        <!-- ===== 2.6 & 2.7: HÀNH TRÌNH & LIÊN HỆ (CHIA 2 CỘT) ===== -->
+        <section id="timeline-contact" class="journey-contact">
+            <!-- CỘT TRÁI: 2.6. Học vấn, kinh nghiệm và hoạt động -->
+            <div id="timeline" class="journey-col">
+
+                <h2>Học vấn, kinh nghiệm và hoạt động</h2>
+                <p class="subtitle">Các mốc sắp xếp từ cũ đến mới.</p>
+
+                <ol class="timeline-list">
+                    <li class="timeline-item">
+                        <span class="dot"></span>
+                        <span class="time">2022 – 2025</span>
+                        <h3>Trường THPT Krông Bông</h3>
+                        <p>Hoàn thành chương trình THPT, tốt nghiệp năm 2025.</p>
+                    </li>
+
+                    <li class="timeline-item">
+                        <span class="dot"></span>
+                        <span class="time">2025 – NAY</span>
+                        <h3>Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng</h3>
+                        <p>Sinh viên ngành Công nghệ thông tin, hiện học năm hai.</p>
+                    </li>
+
+                    <li class="timeline-item">
+                        <span class="dot"></span>
+                        <span class="time">2026</span>
+                        <h3>Tự học HTML, CSS, JavaScript</h3>
+                        <p>Học qua tài liệu MDN, dựng lại giao diện các trang quen thuộc.</p>
+                    </li>
+
+                    <li class="timeline-item active">
+                        <span class="dot"></span>
+                        <span class="time">2026</span>
+                        <h3>Bài tập và dự án web</h3>
+                        <p>Hoàn thành FlowAI, forma® và trang thử hiệu ứng CSS, đều có bản demo.</p>
+                    </li>
+                </ol>
+
+                <p class="journey-note">
+                    Chưa có kinh nghiệm đi làm hay chứng chỉ; các mốc là hoạt động học tập. Năm 2026 là ước chừng.
+                </p>
+            </div>
+
+            <!-- CỘT PHẢI: 2.7. Liên hệ (có ảnh mờ phía sau) -->
+            <div id="contact" class="contact-col">
+                <div class="contact-content">
+
+                    <h2>Nhắn cho mình</h2>
+                    <p class="contact-desc">Bạn có thể liên hệ qua email, các hồ sơ bên dưới hoặc điền biểu mẫu.</p>
+
+                    <!-- Thông tin liên hệ & ít nhất 2 liên kết hồ sơ -->
+                    <div class="contact-links">
+                        <div class="contact-link-row">
+                            <span>EMAIL</span>
+                            <a href="mailto:duongvanquy07krb@gmail.com">duongvanquy07krb@gmail.com</a>
+                        </div>
+                        <div class="contact-link-row">
+                            <span>GITHUB</span>
+                            <a href="https://github.com/duongvanquy07krb" target="_blank"
+                                rel="noopener">github.com/duongvanquy07krb</a>
+                        </div>
+                        <div class="contact-link-row">
+                            <span>PORTFOLIO</span>
+                            <a href="https://duongvanquy07krb.github.io/My-portfolio/" target="_blank"
+                                rel="noopener">duongvanquy07krb.github.io/My-portfolio</a>
+                        </div>
+                    </div>
+
+                    <!-- Biểu mẫu liên hệ (kiểm tra bằng JS) -->
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="name">HỌ TÊN</label>
+                            <input type="text" id="name" name="name" placeholder="Nhập họ tên của bạn">
+                            <small class="error-msg" id="error-name"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">EMAIL</label>
+                            <input type="email" id="email" name="email" placeholder="example@gmail.com">
+                            <small class="error-msg" id="error-email"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">CHỦ ĐỀ</label>
+                            <input type="text" id="subject" name="subject" placeholder="Tối thiểu 5 ký tự">
+                            <small class="error-msg" id="error-subject"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">NỘI DUNG</label>
+                            <textarea id="message" name="message" rows="4"
+                                placeholder="Nhập nội dung (tối thiểu 20 ký tự)..."></textarea>
+                            <small class="error-msg" id="error-message"></small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="pill btn-submit">Gửi</button>
+                            <a href="#top" class="pill btn-top">Lên đầu trang <i data-lucide="arrow-up"></i></a>
+                        </div>
+
+                        <p id="form-success" class="success-msg" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <!-- ===== 2.8: CHÂN TRANG (FOOTER) ===== -->
+    <footer id="footer" class="site-footer">
+        <div class="footer-grid">
+            <!-- Cột 1: Dự án -->
+            <div class="footer-col">
+                <div class="footer-icon" aria-hidden="true">
+                    <i data-lucide="code-xml"></i>
+                </div>
+                <p class="footer-intro">Dự án</p>
+                <ul class="footer-project-list">
+                    <li>
+                        <button type="button" class="footer-link-btn btn-detail" data-id="1">
+                            <i data-lucide="globe" class="ico" aria-hidden="true"></i> Landing page FlowAI
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="footer-link-btn btn-detail" data-id="2">
+                            <i data-lucide="globe" class="ico" aria-hidden="true"></i> Trang sản phẩm forma®
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="footer-link-btn btn-detail" data-id="3">
+                            <i data-lucide="sparkles" class="ico" aria-hidden="true"></i> Trang thử hiệu ứng CSS
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <!-- Cột 2: Liên hệ -->
+            <div class="footer-col">
+                <div class="footer-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </div>
+                <p class="footer-intro">Phương thức liên hệ</p>
+                <ul class="footer-contact-list">
+                    <li>
+                        <svg class="lucide github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                        </svg>
+                        <a href="https://github.com/duongvanquy07krb" target="_blank" rel="noopener">GitHub:
+                            github.com/duongvanquy07krb</a>
+                    </li>
+                    <li>
+                        <i data-lucide="mail" class="contact-ico" aria-hidden="true"></i>
+                        <a href="mailto:duongvanquy07krb@gmail.com">Email: duongvanquy07krb@gmail.com</a>
+                    </li>
+                    <li>
+                        <i data-lucide="globe" class="contact-ico" aria-hidden="true"></i>
+                        <a href="https://duongvanquy07krb.github.io/My-portfolio/" target="_blank"
+                            rel="noopener">Portfolio: duongvanquy07krb.github.io</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Cột 3: Nguồn tài nguyên -->
+            <div class="footer-col" id="credits">
+                <div class="footer-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <line x1="8" y1="13" x2="16" y2="13"></line>
+                        <line x1="8" y1="17" x2="13" y2="17"></line>
+                    </svg>
+                </div>
+                <p class="footer-intro">Nguồn tài nguyên </p>
+                <ul class="footer-credits">
+                    <li><strong>Phông chữ:</strong> Poppins VN và Inter (Google Fonts, giấy phép SIL Open Font License).
+                    </li>
+                    <li><strong>Hình ảnh:</strong> Ảnh chụp màn hình dự án và ảnh đại diện tự thực hiện; ảnh sản phẩm
+                        trang forma® và ảnh gallery sưu tầm phục vụ mục đích học tập.</li>
+                    <li><strong>Logo:</strong> Biểu tượng thương hiệu FlowAI và forma® tự thiết kế minh họa cho bài tập
+                        môn học.</li>
+                    <li><strong>Icon:</strong> Bộ biểu tượng Lucide Icons (giấy phép ISC License).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Thanh đáy -->
+        <div class="footer-bottom">
+            <p class="copyright">
+                © 2026 Dương Văn Quy. Bảo lưu mọi quyền. <a href="#credits">Nguồn tài nguyên</a>
+            </p>
+
+            <div class="footer-bottom-right">
+                <div class="footer-socials">
+                    <a href="https://github.com/duongvanquy07krb" target="_blank" rel="noopener" aria-label="GitHub">
+                        <svg class="lucide github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                        </svg>
+                    </a>
+                    <a href="https://duongvanquy07krb.github.io/My-portfolio/" target="_blank" rel="noopener"
+                        aria-label="Portfolio">
+                        <i data-lucide="globe"></i>
+                    </a>
+                    <a href="mailto:duongvanquy07krb@gmail.com" aria-label="Email">
+                        <i data-lucide="mail"></i>
+                    </a>
+                </div>
+                <button id="back-to-top" class="pill btn-back-top" type="button">
+                    Về đầu trang <i data-lucide="arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
     <div id="project-modal" class="modal" hidden>
         <div class="modal-overlay"></div>
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -451,7 +681,9 @@
                     <span id="modal-category" class="modal-category">WEBSITE</span>
                     <h2 id="modal-title">Tên dự án</h2>
                 </div>
-                <button id="modal-close" class="pill modal-close-btn" aria-label="Đóng hộp thoại">Đóng ✕</button>
+                <button id="modal-close" type="button" class="pill modal-close-btn" aria-label="Đóng hộp thoại">
+                    Đóng <i data-lucide="x" aria-hidden="true"></i>
+                </button>
             </div>
 
             <div class="modal-origin">
@@ -492,13 +724,15 @@
             <div class="modal-section">
                 <h4>LIÊN KẾT</h4>
                 <div class="modal-links">
-                    <a id="modal-source" href="#" target="_blank" rel="noopener" class="pill">Mã nguồn ↗</a>
-                    <a id="modal-demo" href="#" target="_blank" rel="noopener" class="pill">Demo ↗</a>
+                    <a id="modal-source" href="#" target="_blank" rel="noopener" class="pill">Mã nguồn <i
+                            data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+                    <a id="modal-demo" href="#" target="_blank" rel="noopener" class="pill">Demo <i
+                            data-lucide="arrow-up-right" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
     </div>
-
+    <script src="https://unpkg.com/lucide@1.48.0"></script>
     <script src="script.js"></script>
 </body>
 

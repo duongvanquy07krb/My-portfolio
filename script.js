@@ -66,27 +66,28 @@ const projectDetails = {
         source: "https://github.com/duongvanquy07krb/myWebProject/tree/main/FlowAI",
         demo: "https://duongvanquy07krb.github.io/myWebProject/FlowAI/"
     },
-    2: {
+2: {
         category: "WEBSITE",
         title: "Trang sản phẩm forma®",
         origin: "Nguồn gốc: Bài tập thực hành môn Thiết kế web (tệp bai4.css); thương hiệu forma® là giả định.",
-        status: "Mức độ hoàn thiện: Đã xong giao diện trưng bày danh sách sản phẩm tĩnh, chưa có chức năng giỏ hàng hay thanh toán bằng JavaScript.",        problem: "Cần một trang cửa hàng gọn, dễ nhìn, giúp người xem lướt và so sánh sản phẩm nhanh.",
+        status: "Mức độ hoàn thiện: Đã xong giao diện trưng bày danh sách sản phẩm tĩnh, chưa có chức năng giỏ hàng hay thanh toán bằng JavaScript.",
+        problem: "Cần một trang cửa hàng gọn, dễ nhìn, giúp người xem lướt và so sánh sản phẩm phụ kiện góc làm việc nhanh.",
         features: [
-            "Thanh điều hướng có nút Giỏ hàng hiển thị số lượng",
-            "Tiêu đề hai dòng và khối chú thích bên phải",
-            "Lưới thẻ sản phẩm với nhãn Được yêu thích",
-            "Mỗi thẻ có danh mục, tên và mô tả ngắn"
+            "Thanh điều hướng và tiêu đề giới thiệu cửa hàng gọn gàng",
+            "Lưới thẻ sản phẩm (bàn phím, chuột, tai nghe, headphone, loa, đồng hồ, máy ảnh)",
+            "Mỗi thẻ có nhãn, hình ảnh, danh mục, tên và mô tả ngắn",
+            "Màu nền nhẹ nhàng, đồng bộ với ảnh minh họa sản phẩm"
         ],
         contributions: [
-            "Chọn hệ màu xanh lá nhạt và kiểu chữ",
-            "Viết lưới thẻ sản phẩm bằng CSS Grid",
-            "Viết mã cập nhật số lượng ở nút Giỏ hàng"
+            "Chọn hệ màu nền nhẹ và kiểu chữ nhất quán",
+            "Chuẩn bị và sắp xếp bộ ảnh sản phẩm trong thư mục image/",
+            "Dựng lưới thẻ sản phẩm bằng HTML và CSS Grid"
         ],
         challenges: [
-            "Ảnh sản phẩm có nền khác nhau làm thẻ không đồng đều: dùng nền màu chung và object-fit: contain."
+            "Ảnh sản phẩm có nền và kích thước khác nhau làm thẻ không đồng đều: xử lý bằng khung cố định và object-fit: contain."
         ],
-        result: "Màu sắc và khoảng cách nhất quán giúp trang trông chuyên nghiệp hơn nhiều.",
-        tech: ["HTML", "CSS Grid", "JavaScript"],
+        result: "Màu sắc, khoảng cách và khung ảnh nhất quán giúp trang trưng bày trông chuyên nghiệp hơn.",
+        tech: ["HTML", "CSS Grid"],
         source: "https://github.com/duongvanquy07krb/myWebProject/tree/main/Forma",
         demo: "https://duongvanquy07krb.github.io/myWebProject/Forma/"
     },
@@ -166,8 +167,99 @@ function initProjectModal() {
     });
 }
 
+function initContactForm() {
+    const form = document.getElementById("contact-form");
+    const successEl = document.getElementById("form-success");
+    if (!form) return;
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        successEl.textContent = "";
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let isValid = true;
+
+        const setError = (id, msg) => {
+            document.getElementById(id).textContent = msg;
+            if (msg) isValid = false;
+        };
+
+        // Kiểm tra từng trường theo đúng yêu cầu đề bài
+        setError("error-name", name === "" ? "Vui lòng nhập họ tên (không chỉ chứa khoảng trắng)." : "");
+        setError("error-email", !emailRegex.test(email) ? "Vui lòng nhập email đúng định dạng." : "");
+        setError("error-subject", subject.length < 5 ? "Chủ đề phải có ít nhất 5 ký tự." : "");
+        setError("error-message", message.length < 20 ? "Nội dung phải có ít nhất 20 ký tự." : "");
+
+        if (isValid) {
+            successEl.textContent = "Dữ liệu đã nhập hợp lệ. Đây là biểu mẫu mô phỏng, thông tin chưa được gửi.";
+            form.reset();
+        }
+    });
+}
+
+function initBackToTop() {
+    const btn = document.getElementById("back-to-top");
+    if (!btn) return;
+    btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+function initMobileMenu() {
+    const toggleBtn = document.getElementById("menu-toggle");
+    const menu = document.getElementById("main-menu");
+    if (!toggleBtn || !menu) return;
+
+    toggleBtn.addEventListener("click", () => {
+        const isOpen = menu.classList.toggle("open");
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Tự đóng menu khi bấm vào một mục liên kết
+    menu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            menu.classList.remove("open");
+            toggleBtn.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+function initThemeToggle() {
+    const btn = document.querySelector(".theme-toggle");
+    if (!btn) return;
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+    }
+
+    btn.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+            document.documentElement.removeAttribute("data-theme");
+            localStorage.setItem("portfolio-theme", "light");
+        } else {
+            document.documentElement.setAttribute("data-theme", "dark");
+            localStorage.setItem("portfolio-theme", "dark");
+        }
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-    initSkillAnimation(); // Hiệu ứng xoay vòng tròn & trượt thanh kỹ năng
-    initProjectFilter();  // Lọc dự án theo nhóm
-    initProjectModal();   // Mở & đóng hộp thoại chi tiết dự án
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+    initMobileMenu();
+    initThemeToggle();
+    initSkillAnimation();
+    initProjectFilter();
+    initProjectModal();
+    initContactForm();
+    initBackToTop();
 });
