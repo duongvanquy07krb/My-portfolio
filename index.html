@@ -15,18 +15,21 @@
     <!-- ===== THANH ĐIỀU HƯỚNG (header + nav): menu liên kết tới từng phần bằng #id; nút #menu-toggle chỉ hiện trên điện thoại ===== -->
     <header>
         <div id="navbar">
-            <h1>My Portfolio</h1>
+            <h1>duongvanquy</h1>
             <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Mở menu điều hướng"
                 aria-expanded="false" aria-controls="main-menu">
                 <i data-lucide="menu" aria-hidden="true"></i>
             </button>
             <nav id="main-menu" class="menu">
                 <ul>
+                    <li><a href="cv.pdf" download >
+                        <i data-lucide="download" aria-hidden="true"></i> Tải CV </a></li>
                     <li><a href="#top">Trang chủ</a></li>
                     <li><a href="#about">Về tôi</a></li>
                     <li><a href="#skill">Kỹ năng</a></li>
                     <li><a href="#projects">Dự án</a></li>
                     <li><a href="#contact">Liên hệ</a></li>
+                    
                 </ul>
             </nav>
         </div>
@@ -196,8 +199,10 @@
                     </div>
 
                     <div>
-                        <a href="cv.pdf" target="_blank" rel="noopener" class="pill">Xem CV (PDF)</a>
-                        <a href="cv.pdf" download class="pill">Tải CV (PDF)</a>
+                        <a href="cv.pdf" target="_blank" rel="noopener" class="pill">
+                            <i data-lucide="eye" aria-hidden="true"></i> Xem CV </a>
+                        <a href="cv.pdf" download class="pill">
+                            <i data-lucide="download" aria-hidden="true"></i> Tải CV </a>
                     </div>
                 </div>
             </aside>
@@ -488,15 +493,15 @@
                     <li class="timeline-item">
                         <span class="dot"></span>
                         <span class="time">2026</span>
-                        <h3>Tự học HTML, CSS, JavaScript</h3>
-                        <p>Học qua tài liệu MDN, dựng lại giao diện các trang quen thuộc.</p>
+                        <h3>Học HTML, CSS, JavaScript</h3>
+                        <p>Học qua giáo trình, tài liệu MDN, dựng lại giao diện các trang quen thuộc.</p>
                     </li>
 
                     <li class="timeline-item active">
                         <span class="dot"></span>
                         <span class="time">2026</span>
                         <h3>Bài tập và dự án web</h3>
-                        <p>Hoàn thành FlowAI, forma® và trang thử hiệu ứng CSS, đều có bản demo.</p>
+                        <p>Hoàn thành bài tập FlowAI, forma® và trang thử hiệu ứng CSS, đều có bản demo.</p>
                     </li>
                 </ol>
 
@@ -514,30 +519,29 @@
 
                     <!-- Thông tin liên hệ & ít nhất 2 liên kết hồ sơ -->
                     <div class="contact-links">
-                        <div class="contact-link-row">
-                            <span class="contact-icon" aria-label="Email">
-                                <i data-lucide="mail" aria-hidden="true"></i>
-                            </span>
-                            <a href="mailto:duongvanquy07krb@gmail.com">duongvanquy07krb@gmail.com</a>
-                        </div>
-                        <div class="contact-link-row">
-                            <span class="contact-icon" aria-label="GitHub">
-                                <svg class="lucide github-icon" viewBox="0 0 24 24" fill="currentColor"
-                                    aria-hidden="true">
-                                    <path
-                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-                                </svg>
-                            </span>
-                            <a href="https://github.com/duongvanquy07krb" target="_blank"
-                                rel="noopener">github.com/duongvanquy07krb</a>
-                        </div>
-                        <div class="contact-link-row">
-                            <span class="contact-icon" aria-label="Portfolio">
-                                <i data-lucide="globe" aria-hidden="true"></i>
-                            </span>
-                            <a href="https://duongvanquy07krb.github.io/My-portfolio/" target="_blank"
-                                rel="noopener">duongvanquy07krb.github.io/My-portfolio</a>
-                        </div>
+                        <a href="mailto:duongvanquy07krb@gmail.com" class="contact-icon-btn" aria-label="Email"
+                            title="Email: duongvanquy07krb@gmail.com">
+                            <i data-lucide="mail" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/duongvanquy07krb" target="_blank" rel="noopener"
+                            class="contact-icon-btn" aria-label="GitHub" title="GitHub">
+                            <svg class="lucide github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/duongvanquy07krb" target="_blank" rel="noopener"
+                            class="contact-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                            <svg class="lucide linkedin-icon" viewBox="0 0 24 24" fill="currentColor"
+                                aria-hidden="true">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="https://duongvanquy07krb.github.io/My-portfolio/" target="_blank" rel="noopener"
+                            class="contact-icon-btn" aria-label="Portfolio" title="Portfolio">
+                            <i data-lucide="globe" aria-hidden="true"></i>
+                        </a>
                     </div>
 
                     <!-- Biểu mẫu liên hệ (kiểm tra bằng JS) -->
@@ -569,7 +573,8 @@
 
                         <div class="form-actions">
                             <button type="submit" class="pill btn-submit">Gửi</button>
-                            <a href="#top" class="pill btn-top">Lên đầu trang <i data-lucide="arrow-up"></i></a>
+                            <button type="reset" class="pill btn-top">Làm mới <i data-lucide="rotate-ccw"
+                                    aria-hidden="true"></i></button>
                         </div>
 
                         <p id="form-success" class="success-msg" aria-live="polite"></p>
@@ -663,7 +668,7 @@
         <!-- Thanh đáy -->
         <div class="footer-bottom">
             <p class="copyright">
-                © 2026 Dương Văn Quy. Bảo lưu mọi quyền. <a href="#credits">Nguồn tài nguyên</a>
+                © 2026 Dương Văn Quy.
             </p>
 
             <div class="footer-bottom-right">
@@ -672,6 +677,13 @@
                         <svg class="lucide github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path
                                 d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/duongvanquy07krb" target="_blank" rel="noopener"
+                       aria-label="LinkedIn" >
+                        <svg class="lucide linkedin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                         </svg>
                     </a>
                     <a href="https://duongvanquy07krb.github.io/My-portfolio/" target="_blank" rel="noopener"

@@ -23,7 +23,7 @@
 html {
     font-size: 62.5%;
     scroll-behavior: smooth;
-    scroll-padding-top: 2rem;
+    scroll-padding-top: 8rem;
 }
 
 body {
@@ -82,7 +82,6 @@ a:hover {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 10px;
     line-height: 3;
     flex-wrap: wrap;
 }
@@ -96,6 +95,16 @@ a:hover {
 
 #navbar h1 {
     font-size: 1.8rem;
+}
+
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--stage);
+    margin-inline: calc(50% - 50vw);
+    padding-inline: max(5%, calc(50vw - 640px));
 }
 
 .theme-toggle {
@@ -349,7 +358,7 @@ nav.tag-list .primary {
     margin-top: 8px;
 }
 
-.about-card:focus-within > ul > li > div > div {
+.about-card:focus-within>ul>li>div>div {
     max-height: 240px;
     opacity: 1;
     margin-top: 8px;
@@ -852,7 +861,6 @@ nav.tag-list .primary {
     font-size: 1.45rem;
     padding: 0.9rem 2rem;
     border-color: #111;
-    color: #111;
 }
 
 /* ===== 2.6 & 2.7: HÀNH TRÌNH & LIÊN HỆ ===== */
@@ -990,48 +998,38 @@ nav.tag-list .primary {
 /* Bảng thông tin liên hệ */
 .contact-links {
     display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.6rem;
     margin-bottom: 3.6rem;
 }
 
-.contact-link-row {
-    display: grid;
-    grid-template-columns: 2.4rem 1fr;
-    align-items: center;
-    gap: 1.2rem;
-}
-
-.contact-icon {
+.contact-icon-btn,
+.contact-icon-btn:link,
+.contact-icon-btn:visited {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.contact-icon .lucide {
-    width: 1.8rem;
-    height: 1.8rem;
-}
-
-.contact-link-row span {
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.contact-link-row a,
-.contact-link-row a:link,
-.contact-link-row a:visited {
-    color: #ffffff;
+    width: 5.2rem;   /* Kích thước khung tròn chứa logo */
+    height: 5.2rem;
     padding: 0;
-    font-size: 1.5rem;
-    word-break: break-word;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    transition: all 0.25s ease;
 }
 
-.contact-link-row a:hover {
-    color: #e0522b;
+.contact-icon-btn .lucide {
+    width: 2.6rem;   /* Độ to của logo */
+    height: 2.6rem;
+}
+
+.contact-icon-btn:hover {
+    background-color: var(--acc);
+    border-color: var(--acc);
+    color: #ffffff;
+    transform: translateY(-3px);
 }
 
 /* Biểu mẫu gạch chân tối giản giống mẫu */
@@ -1399,14 +1397,21 @@ nav.tag-list .primary {
 }
 
 [data-theme="dark"] {
-    --stage: #141414; /* Nền tổng thể của trang */
-    --bg: #141414; /* Nền thẻ / khối / hộp thoại */
-    --ink: #f5f5f5; /* Chữ chính, nền nút đặc */
-    --muted: #a3a3a3; /* Chữ phụ, mô tả */
-    --line: #e5e5e5; /* Viền nút, khung */
+    --stage: #141414;
+    /* Nền tổng thể của trang */
+    --bg: #141414;
+    /* Nền thẻ / khối / hộp thoại */
+    --ink: #f5f5f5;
+    /* Chữ chính, nền nút đặc */
+    --muted: #a3a3a3;
+    /* Chữ phụ, mô tả */
+    --line: #e5e5e5;
+    /* Viền nút, khung */
     --border: rgba(229, 229, 229, 0.35);
-    --avatar-a: #1d3a3a; /* Gradient sáng của avatar */
-    --avatar-b: #12292a; /* Gradient tối của avatar */
+    --avatar-a: #1d3a3a;
+    /* Gradient sáng của avatar */
+    --avatar-b: #12292a;
+    /* Gradient tối của avatar */
     --surface: var(--bg);
     --text: var(--ink);
     --card-soft: linear-gradient(90deg, #1d3a3a, rgba(18, 41, 42, 0.2));
@@ -1579,15 +1584,18 @@ nav.tag-list .primary {
 /* ===== THẺ DỰ ÁN TRONG CHẾ ĐỘ TỐI ===== */
 /* Đổi nền từng thẻ sang tông tối pha nhẹ màu chủ đạo của dự án */
 [data-theme="dark"] .project-card.theme-flowai {
-    --card-bg: #1c1615; /* Nền tối ánh ấm nhẹ cho FlowAI */
+    --card-bg: #1c1615;
+    /* Nền tối ánh ấm nhẹ cho FlowAI */
 }
 
 [data-theme="dark"] .project-card.theme-forma {
-    --card-bg: #151a17; /* Nền tối ánh xanh rêu nhẹ cho forma® */
+    --card-bg: #151a17;
+    /* Nền tối ánh xanh rêu nhẹ cho forma® */
 }
 
 [data-theme="dark"] .project-card.theme-css {
-    --card-bg: #16161d; /* Nền tối ánh xanh tím nhẹ cho CSS Animation */
+    --card-bg: #16161d;
+    /* Nền tối ánh xanh tím nhẹ cho CSS Animation */
 }
 
 [data-theme="dark"] .project-card {
@@ -1609,15 +1617,18 @@ nav.tag-list .primary {
 }
 
 [data-theme="dark"] .project-category {
-    color: var(--acc); /* #e8532f */
+    color: var(--acc);
+    /* #e8532f */
 }
 
 [data-theme="dark"] .project-info h3 {
-    color: var(--ink); /* #f5f5f5 */
+    color: var(--ink);
+    /* #f5f5f5 */
 }
 
 [data-theme="dark"] .project-desc {
-    color: var(--muted); /* #a3a3a3 */
+    color: var(--muted);
+    /* #a3a3a3 */
 }
 
 [data-theme="dark"] .project-role {
@@ -1645,7 +1656,6 @@ textarea:focus-visible {
 .menu-toggle {
     display: none;
     background: transparent;
-    border: 1px solid var(--border);
     color: var(--text);
     padding: 0.7rem 1rem;
     border-radius: 0.8rem;
@@ -1744,13 +1754,13 @@ textarea:focus-visible {
         gap: 3.2rem;
     }
 
-    .about-card > ul > li > div > div {
+    .about-card>ul>li>div>div {
         max-height: none;
         opacity: 1;
         margin-top: 8px;
     }
 
-    .about-card:hover > ul > li {
+    .about-card:hover>ul>li {
         flex-direction: column;
         gap: 6px;
     }
@@ -1854,6 +1864,56 @@ textarea:focus-visible {
 
     .grid-skill {
         grid-template-columns: 1fr;
+        gap: 1.6rem;
+    }
+
+    .skill-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        gap: 0.4rem 1.2rem;
+        padding-bottom: 1.4rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    /* Bỏ vòng tròn, chỉ giữ lại con số % */
+    .div-circle {
+        grid-column: 2;
+        grid-row: 1;
+        width: auto;
+        height: auto;
+        background: none !important;
+        border-radius: 0;
+    }
+
+    .inner-mask {
+        width: auto;
+        height: auto;
+        background: none;
+    }
+
+    .number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--acc);
+    }
+
+    .number small {
+        font-size: 1.3rem;
+        color: var(--acc);
+    }
+
+    .skill-card h3 {
+        grid-column: 1;
+        grid-row: 1;
+        margin: 0;
+    }
+
+    .skill-card p {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: 1.4rem;
+        color: var(--muted);
     }
 
     .contact-link-row {
