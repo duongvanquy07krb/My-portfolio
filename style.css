@@ -22,7 +22,7 @@
 
 html {
     font-size: 62.5%;
-     scroll-behavior: smooth;
+    scroll-behavior: smooth;
     scroll-padding-top: 2rem;
 }
 
@@ -32,9 +32,10 @@ body {
     width: 90%;
     max-width: 1280px;
     margin: 0 auto;
-    background-color: #ffffff;
     overflow-x: hidden;
-
+    background-color: var(--stage);
+    color: var(--ink);
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1,
@@ -58,7 +59,6 @@ span {
     font-size: 1.6rem;
 }
 
-
 li {
     list-style: none;
 }
@@ -66,8 +66,6 @@ li {
 a {
     text-decoration: none;
     padding: 1rem;
-
-
 }
 
 a:link,
@@ -89,21 +87,16 @@ a:hover {
     flex-wrap: wrap;
 }
 
-
-
 #navbar .menu ul {
     display: flex;
     flex-direction: row;
     gap: 5rem;
     flex-wrap: wrap;
-
 }
 
 #navbar h1 {
     font-size: 1.8rem;
-    
 }
-
 
 .theme-toggle {
     position: absolute;
@@ -111,35 +104,30 @@ a:hover {
     right: 20px;
 }
 
-
 .hero {
-
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
     justify-content: start;
     gap: 5rem;
-
 }
 
 .top-bar {
     display: flex;
     justify-content: flex-end;
     position: relative;
-
 }
 
 .hero .avata {
-
     min-height: 25rem;
     min-width: 25rem;
     border-radius: 50%;
-    background-color: #faebd7;
     margin-right: 2rem;
-    background-image: url(image/avata.svg);
-    background-size: contain;
+    /* Avatar theo biến màu */
+    background-color: transparent;
+    background-image: url(image/avata.svg), linear-gradient(135deg, var(--avatar-a), var(--avatar-b));
+    background-size: contain, cover;
     background-repeat: no-repeat;
-
 }
 
 .line-top,
@@ -149,7 +137,6 @@ a:hover {
     line-height: 1.2;
     font-weight: 800;
     letter-spacing: -0.02em;
-    
 }
 
 .line-bottom {
@@ -170,7 +157,6 @@ a:hover {
     align-items: center;
 }
 
-
 .hero p {
     max-width: 48rem;
     font-size: 1.5rem;
@@ -187,16 +173,13 @@ a:hover {
     flex-direction: column;
     display: flex;
     gap: 10px;
-
 }
 
 .tag-list {
     display: flex;
     justify-content: start;
     gap: 12px;
-
 }
-
 
 nav.tag-list .primary {
     background-color: #000;
@@ -227,10 +210,7 @@ nav.tag-list .primary {
     margin: 50px 0;
 }
 
-
-
 .left-about {
-
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -248,11 +228,7 @@ nav.tag-list .primary {
     gap: 10px;
     grid-template-columns: 1fr 1.6fr 0.8fr;
     grid-template-rows: 3fr 1fr 1fr 2fr;
-    grid-template-areas:
-        'h1 h2 h3'
-        'h1 h2 h6'
-        'h4 h2 h6'
-        'h4 h5 h6';
+    grid-template-areas: 'h1 h2 h3' 'h1 h2 h6' 'h4 h2 h6' 'h4 h5 h6';
 }
 
 .gallery-about img {
@@ -261,7 +237,6 @@ nav.tag-list .primary {
     object-fit: cover;
     border-radius: 7px;
     display: block;
-
 }
 
 .gallery-about img:nth-child(1) {
@@ -288,18 +263,14 @@ nav.tag-list .primary {
     grid-area: h6;
 }
 
-
 .right-about {
     background: linear-gradient(90deg, #faebd7, #faebd700);
     display: flex;
     flex-direction: column;
-
     padding: 20px;
 }
 
-
 .about-card {
-    
     padding: 24px;
 }
 
@@ -377,6 +348,7 @@ nav.tag-list .primary {
     opacity: 1;
     margin-top: 8px;
 }
+
 .about-card:focus-within > ul > li > div > div {
     max-height: 240px;
     opacity: 1;
@@ -391,7 +363,6 @@ nav.tag-list .primary {
     gap: 16px;
     padding-top: 8px;
 }
-
 
 .cv-banner>div:last-child {
     display: flex;
@@ -422,8 +393,6 @@ nav.tag-list .primary {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-
-
 }
 
 .grid-skill {
@@ -443,12 +412,12 @@ nav.tag-list .primary {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    background: conic-gradient(#e0522b calc(var(--percent) * 3.6deg), #dcdcdc 0deg);
     display: flex;
     align-items: center;
     justify-content: center;
     align-self: center;
     transition: --percent 1.2s ease-out;
+    background: conic-gradient(var(--acc) calc(var(--percent) * 3.6deg), #e2e8f0 0deg);
 }
 
 /* Khi chưa thêm class .animate -> vòng tròn ở mức 0% */
@@ -461,15 +430,11 @@ nav.tag-list .primary {
     width: 0% !important;
 }
 
-
 .inner-mask {
     width: 86px;
-
     height: 86px;
     border-radius: 50%;
     background-color: #f8f8f8;
-
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -482,13 +447,10 @@ nav.tag-list .primary {
     color: #1a1a1a;
 }
 
-
 .number small {
     font-size: 16px;
     color: #555555;
 }
-
-
 
 .soft-skill-list {
     display: flex;
@@ -554,12 +516,7 @@ nav.tag-list .primary {
     color: var(--muted, #555);
 }
 
-
-
-
-
 /* PROJECT SECTION */
-
 .projects-section {
     margin: 8rem 0;
 }
@@ -598,7 +555,6 @@ nav.tag-list .primary {
     background: var(--text, #000);
     color: var(--bg, #fff);
 }
-
 
 .projects-list {
     display: flex;
@@ -664,7 +620,6 @@ nav.tag-list .primary {
     transition: transform 0.45s ease;
 }
 
-
 .project-media::after {
     content: "";
     position: absolute;
@@ -672,7 +627,6 @@ nav.tag-list .primary {
     /* Mặc định (thẻ lẻ: ảnh trái, chữ phải) -> mờ từ trong suốt sang màu nền về phía phải */
     background: linear-gradient(to right, transparent 45%, var(--card-bg) 100%);
     pointer-events: none;
-    /* Để không cản trở click/hover vào ảnh */
 }
 
 /* Đảo chiều gradient cho thẻ chẵn (ảnh phải, chữ trái) -> mờ về phía trái */
@@ -764,7 +718,6 @@ nav.tag-list .primary {
     align-items: center;
     justify-content: center;
     border-color: #111;
-    
 }
 
 .project-actions .pill.primary {
@@ -854,9 +807,7 @@ nav.tag-list .primary {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
-    /* Khoảng cách giữa 2 dòng */
 }
-
 
 /* Các mục nội dung */
 .modal-section h4 {
@@ -904,14 +855,11 @@ nav.tag-list .primary {
     color: #111;
 }
 
-
-
 /* ===== 2.6 & 2.7: HÀNH TRÌNH & LIÊN HỆ ===== */
 .journey-contact {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
     margin: 8rem 0 0;
-
 }
 
 /* --- Cột trái: Hành trình --- */
@@ -919,11 +867,7 @@ nav.tag-list .primary {
     background-color: var(--bg);
     padding: 5.6rem 4.8rem 5.6rem 0;
     color: var(--text, #1a1a1a);
-
-    
 }
-
-
 
 .journey-col h2 {
     font-size: 3.6rem;
@@ -960,11 +904,6 @@ nav.tag-list .primary {
     width: 11px;
     height: 11px;
     background-color: var(--text, #111);
-}
-
-.timeline-item.active .dot {
-    background-color: #e0522b;
-    /* Mốc mới nhất màu cam đất */
 }
 
 .timeline-item .time {
@@ -1006,12 +945,9 @@ nav.tag-list .primary {
     padding: 5.6rem 4.8rem;
     color: #f5f5f5;
     background-color: #1c2120;
-    /* margin-right: calc(50% - 50vw);
-    padding-right: max(4.8rem, calc(50vw - 50% + 4.8rem)); */
-
-
-   
-
+    /* Tràn sát mép phải màn hình: bằng đúng khoảng cách từ khung nội dung (max 1280px) tới mép */
+    margin-right: calc(-1 * max(5vw, 50vw - 640px));
+    padding-right: calc(4.8rem + max(5vw, 50vw - 640px));
 }
 
 /* Ảnh nền mờ phía sau */
@@ -1020,7 +956,7 @@ nav.tag-list .primary {
     position: absolute;
     inset: -16px;
     /* Phóng nhẹ để viền blur không bị hở trắng */
-    background: url("image/background-contact.jpg") center / cover no-repeat;
+    background: url("image/background-contact.jpg") center top / cover no-repeat;
     filter: blur(12px) brightness(0.45);
     z-index: 0;
 }
@@ -1061,9 +997,21 @@ nav.tag-list .primary {
 
 .contact-link-row {
     display: grid;
-    grid-template-columns: 10rem 1fr;
-    align-items: baseline;
+    grid-template-columns: 2.4rem 1fr;
+    align-items: center;
     gap: 1.2rem;
+}
+
+.contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.contact-icon .lucide {
+    width: 1.8rem;
+    height: 1.8rem;
 }
 
 .contact-link-row span {
@@ -1077,7 +1025,6 @@ nav.tag-list .primary {
 .contact-link-row a:link,
 .contact-link-row a:visited {
     color: #ffffff;
-    text-decoration: underline;
     padding: 0;
     font-size: 1.5rem;
     word-break: break-word;
@@ -1137,6 +1084,11 @@ nav.tag-list .primary {
     min-height: 1.6rem;
 }
 
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-bottom-color: #ff8a70;
+}
+
 .success-msg {
     color: #81c784;
     font-size: 1.45rem;
@@ -1182,28 +1134,19 @@ nav.tag-list .primary {
     color: #111111;
 }
 
-
-
 /* ===== 2.8: CHÂN TRANG (FOOTER) ===== */
 .site-footer {
     background-color: #111111;
     color: #f5f5f5;
     margin-top: 0;
-
-    
+    font-weight: 400;
+    letter-spacing: 0.015em;
     /* Tràn sát 2 mép màn hình */
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
     padding: 6.4rem max(5%, calc(50vw - 640px)) 3.2rem;
-
-  
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(224, 82, 43, 0.14) 0%, transparent 60%),
-        linear-gradient(180deg, #26262a 0%, #18181b 45%, #0a0a0b 100%);
-
+    background: radial-gradient(ellipse at 50% 0%, rgba(224, 82, 43, 0.14) 0%, transparent 60%), linear-gradient(180deg, #26262a 0%, #18181b 45%, #0a0a0b 100%);
 }
-
-
 
 .footer-grid {
     display: grid;
@@ -1242,8 +1185,6 @@ nav.tag-list .primary {
     border: none;
     color: #f5f5f5;
     font-family: 'Inter', sans-serif;
-    font-size: 1.55rem;
-    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -1251,6 +1192,8 @@ nav.tag-list .primary {
     padding: 0;
     text-align: left;
     transition: color 0.2s ease;
+    font-weight: 400;
+    font-size: 1.5rem;
 }
 
 .footer-link-btn:hover {
@@ -1278,21 +1221,14 @@ nav.tag-list .primary {
     gap: 1.2rem;
 }
 
-.footer-contact-list small {
-    display: block;
-    font-size: 1.25rem;
-    color: #a3a3a3;
-    margin-bottom: 0.2rem;
-}
-
 .footer-contact-list a,
 .footer-contact-list a:link,
 .footer-contact-list a:visited {
     color: #f5f5f5;
-    font-size: 1.5rem;
-    font-weight: 700;
     padding: 0;
     word-break: break-word;
+    font-weight: 400;
+    font-size: 1.45rem;
 }
 
 .footer-contact-list a:hover {
@@ -1304,12 +1240,7 @@ nav.tag-list .primary {
     display: flex;
     flex-direction: column;
     gap: 1.4rem;
-}
-
-.footer-credits p {
-    font-size: 1.45rem;
-    line-height: 1.6;
-    color: #d4d4d4;
+    list-style: disc;
 }
 
 /* Thanh bản quyền dưới cùng */
@@ -1370,6 +1301,8 @@ nav.tag-list .primary {
     padding: 0.9rem 2rem;
     font-size: 1.45rem;
     cursor: pointer;
+    /* Nút Về đầu trang ↑ */
+    font-weight: 500;
 }
 
 .btn-back-top:hover {
@@ -1378,47 +1311,13 @@ nav.tag-list .primary {
     color: #ffffff;
 }
 
-
 /* ===== LÀM MẢNH CHỮ Ở CHÂN TRANG ===== */
-.site-footer {
-    font-weight: 400;
-    letter-spacing: 0.015em;
-}
-
 /* Chữ mô tả phụ & nguồn tài nguyên mảnh hơn */
 .footer-intro,
 .footer-credits p,
 .copyright {
     font-weight: 300;
     color: #d4d4d8;
-}
-
-/* Tên dự án (Cột 1) & Link liên hệ (Cột 2): từ 700 hạ xuống 400 */
-.footer-link-btn {
-    font-weight: 400;
-    font-size: 1.5rem;
-}
-
-.footer-contact-list a,
-.footer-contact-list a:link,
-.footer-contact-list a:visited {
-    font-weight: 400;
-    font-size: 1.45rem;
-}
-
-/* Nhãn nhỏ (GitHub, Email, Portfolio) */
-.footer-contact-list small {
-    font-weight: 300;
-    font-size: 1.2rem;
-    color: #a1a1aa;
-}
-
-.footer-credits {
-    list-style: disc;
-    padding-left: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
 }
 
 .footer-credits li {
@@ -1428,11 +1327,6 @@ nav.tag-list .primary {
     font-weight: 300;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.9);
-}
-
-/* Nút Về đầu trang ↑ */
-.btn-back-top {
-    font-weight: 500;
 }
 
 /* ===== LUCIDE ICONS ===== */
@@ -1493,11 +1387,9 @@ nav.tag-list .primary {
     --border: rgba(15, 23, 42, 0.2);
     --avatar-a: #faebd7;
     --avatar-b: #f3dcc0;
-
     /* Màu nhấn cố định */
     --acc: #e8532f;
     --acc-soft: #ff9f5a;
-
     /* Biến cũ đang dùng rải rác trong file của bạn (giữ lại để không vỡ CSS) */
     --surface: var(--bg);
     --text: var(--ink);
@@ -1507,39 +1399,20 @@ nav.tag-list .primary {
 }
 
 [data-theme="dark"] {
-    --stage: #141414;        /* Nền tổng thể của trang */
-    --bg: #141414;           /* Nền thẻ / khối / hộp thoại */
-    --ink: #f5f5f5;          /* Chữ chính, nền nút đặc */
-    --muted: #a3a3a3;        /* Chữ phụ, mô tả */
-    --line: #e5e5e5;         /* Viền nút, khung */
+    --stage: #141414; /* Nền tổng thể của trang */
+    --bg: #141414; /* Nền thẻ / khối / hộp thoại */
+    --ink: #f5f5f5; /* Chữ chính, nền nút đặc */
+    --muted: #a3a3a3; /* Chữ phụ, mô tả */
+    --line: #e5e5e5; /* Viền nút, khung */
     --border: rgba(229, 229, 229, 0.35);
-    --avatar-a: #1d3a3a;     /* Gradient sáng của avatar */
-    --avatar-b: #12292a;     /* Gradient tối của avatar */
-
+    --avatar-a: #1d3a3a; /* Gradient sáng của avatar */
+    --avatar-b: #12292a; /* Gradient tối của avatar */
     --surface: var(--bg);
     --text: var(--ink);
     --card-soft: linear-gradient(90deg, #1d3a3a, rgba(18, 41, 42, 0.2));
 }
 
-body {
-    background-color: var(--stage);
-    color: var(--ink);
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-/* Avatar theo biến màu */
-.hero .avata {
-    background-color: transparent;
-    background-image: url(image/avata.svg), linear-gradient(135deg, var(--avatar-a), var(--avatar-b));
-    background-size: contain, cover;
-    background-repeat: no-repeat;
-}
-
 /* Màu nhấn cam #e8532f */
-.div-circle {
-    background: conic-gradient(var(--acc) calc(var(--percent) * 3.6deg), #e2e8f0 0deg);
-}
-
 .project-category,
 .modal-category,
 .timeline-item .time,
@@ -1592,14 +1465,14 @@ body {
 
 /* Nút trong thẻ dự án (nền thẻ dự án đang là màu sáng nên giữ chữ tối) */
 [data-theme="dark"] .project-card .project-actions .pill:not(.primary) {
-    background-color: rgba(255, 255, 255, 0.85);
-    color: #111;
-    border-color: #111;
+    background-color: transparent;
+    color: var(--ink);
+    border-color: var(--line);
 }
 
 [data-theme="dark"] .project-card .project-actions .pill:not(.primary):hover {
-    background-color: #111;
-    color: #fff;
+    background-color: var(--ink);
+    color: var(--stage);
 }
 
 /* Khu vực About, Kỹ năng & Timeline */
@@ -1759,17 +1632,6 @@ body {
 }
 
 /* Nút "Mã nguồn" & "Demo" trên nền thẻ tối (ghi đè lại đoạn nền trắng cũ) */
-[data-theme="dark"] .project-card .project-actions .pill:not(.primary) {
-    background-color: transparent;
-    color: var(--ink);
-    border-color: var(--line);
-}
-
-[data-theme="dark"] .project-card .project-actions .pill:not(.primary):hover {
-    background-color: var(--ink);
-    color: var(--stage);
-}
-
 /* ===== TRẠNG THÁI FOCUS-VISIBLE CHO BÀN PHÍM ===== */
 a:focus-visible,
 button:focus-visible,
@@ -1882,8 +1744,7 @@ textarea:focus-visible {
         gap: 3.2rem;
     }
 
-    
-     .about-card > ul > li > div > div {
+    .about-card > ul > li > div > div {
         max-height: none;
         opacity: 1;
         margin-top: 8px;
@@ -1899,10 +1760,7 @@ textarea:focus-visible {
         height: auto;
         grid-template-columns: repeat(2, 1fr);
         grid-template-rows: auto;
-        grid-template-areas:
-            'h1 h2'
-            'h3 h4'
-            'h5 h6';
+        grid-template-areas: 'h1 h2' 'h3 h4' 'h5 h6';
     }
 
     .gallery-about img {
@@ -1999,7 +1857,7 @@ textarea:focus-visible {
     }
 
     .contact-link-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: 2.4rem 1fr;
         gap: 0.4rem;
     }
 
