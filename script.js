@@ -294,9 +294,6 @@ function initThemeToggle() {
 
 /* ---------- CHẠY TẤT CẢ KHI TRANG TẢI XONG ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-    // Vẽ biểu tượng Lucide (thẻ <i data-lucide="...">). Nếu mạng lỗi không tải được thư viện
-    // thì bỏ qua, các chức năng còn lại vẫn chạy bình thường.
-    if (window.lucide) lucide.createIcons();
     initMobileMenu();
     initThemeToggle();
     initSkillAnimation();
